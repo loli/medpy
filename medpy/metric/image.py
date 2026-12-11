@@ -79,6 +79,11 @@ def mutual_information(i1, i2, bins=256):
     # pre-process function arguments
     i1 = numpy.asarray(i1)
     i2 = numpy.asarray(i2)
+    # Use the same representation for masks in the joint and marginal histograms.
+    if i1.dtype == numpy.bool_:
+        i1 = i1.astype(numpy.uint8)
+    if i2.dtype == numpy.bool_:
+        i2 = i2.astype(numpy.uint8)
 
     # validate function arguments
     if not i1.shape == i2.shape:
@@ -110,8 +115,9 @@ def __range(a, bins):
     """Compute the histogram range of the values in the array a according to
     scipy.stats.histogram."""
     a = numpy.asarray(a)
-    a_max = a.max()
-    a_min = a.min()
+    # Subtract in floating point even for signed integer images and binary masks.
+    a_max = float(a.max())
+    a_min = float(a.min())
     s = 0.5 * (a_max - a_min) / float(bins - 1)
     return (a_min - s, a_max + s)
 
