@@ -9,7 +9,7 @@ Unittest for medpy.features.histogram.
 
 import numpy as np
 
-from medpy.metric import asd, assd, hd95, hd95_max, obj_asd, obj_assd
+from medpy.metric import asd, assd, dc, hd95, hd95_max, jc, obj_asd, obj_assd
 
 result_min = np.asarray([1, 0]).astype(bool)
 reference_min = np.asarray([0, 1]).astype(bool)
@@ -19,6 +19,13 @@ result_sym = np.asarray(
 reference_sym = np.asarray(
     [[1, 1, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, 0]]
 ).astype(bool)
+
+
+def test_overlap_array_like():
+    result = [[1, 0], [2, 0]]
+    reference = ((0, 0), (1, 1))
+    assert dc(result, reference) == 0.5
+    assert jc(result, reference) == 1 / 3
 
 
 def test_asd_identity():

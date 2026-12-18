@@ -70,8 +70,8 @@ def dc(result, reference):
     -----
     This is a real metric. The binary images can therefore be supplied in any order.
     """
-    result = numpy.atleast_1d(result.astype(numpy.bool_))
-    reference = numpy.atleast_1d(reference.astype(numpy.bool_))
+    result = numpy.atleast_1d(result).astype(numpy.bool_, copy=False)
+    reference = numpy.atleast_1d(reference).astype(numpy.bool_, copy=False)
 
     intersection = numpy.count_nonzero(result & reference)
 
@@ -111,8 +111,8 @@ def jc(result, reference):
     -----
     This is a real metric. The binary images can therefore be supplied in any order.
     """
-    result = numpy.atleast_1d(result.astype(numpy.bool_))
-    reference = numpy.atleast_1d(reference.astype(numpy.bool_))
+    result = numpy.atleast_1d(result).astype(numpy.bool_, copy=False)
+    reference = numpy.atleast_1d(reference).astype(numpy.bool_, copy=False)
 
     intersection = numpy.count_nonzero(result & reference)
     union = numpy.count_nonzero(result | reference)
