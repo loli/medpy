@@ -123,3 +123,12 @@ def check_triangle_inequality(method, h1, h2, h3):
     d23 = method(h2, h3)
     d13 = method(h1, h3)
     assert d12 <= d13 + d23
+
+
+def test_integer_histogram_distances():
+    for dtype in (np.uint8, np.int16):
+        a = np.array([0, 200], dtype=dtype)
+        b = np.array([200, 0], dtype=dtype)
+        assert histogram.manhattan(a, b) == 400
+        np.testing.assert_allclose(histogram.euclidean(a, b), np.sqrt(80000))
+        np.testing.assert_allclose(histogram.cosine(a, a), 1.0)
