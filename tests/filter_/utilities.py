@@ -125,6 +125,37 @@ class TestUtilities(unittest.TestCase):
         result = pad(input=input, size=size, mode="constant", cval=9)
         self.assertTrue(numpy.all(result == expected))
 
+    def test_pad_nearest_wide(self):
+        "Test nearest padding with a border of more than one element"
+        input = numpy.asarray([[1, 3, 4], [2, 5, 6], [7, 8, 9]])
+
+        expected = numpy.asarray(
+            [
+                [1, 1, 1, 3, 4, 4, 4],
+                [1, 1, 1, 3, 4, 4, 4],
+                [1, 1, 1, 3, 4, 4, 4],
+                [2, 2, 2, 5, 6, 6, 6],
+                [7, 7, 7, 8, 9, 9, 9],
+                [7, 7, 7, 8, 9, 9, 9],
+                [7, 7, 7, 8, 9, 9, 9],
+            ]
+        )
+        result = pad(input=input, size=5, mode="nearest")
+        numpy.testing.assert_array_equal(result, expected)
+
+        expected = numpy.asarray(
+            [
+                [1, 1, 3, 4, 4, 4],
+                [1, 1, 3, 4, 4, 4],
+                [2, 2, 5, 6, 6, 6],
+                [7, 7, 8, 9, 9, 9],
+                [7, 7, 8, 9, 9, 9],
+                [7, 7, 8, 9, 9, 9],
+            ]
+        )
+        result = pad(input=input, size=4, mode="nearest")
+        numpy.testing.assert_array_equal(result, expected)
+
 
 if __name__ == "__main__":
     unittest.main()
