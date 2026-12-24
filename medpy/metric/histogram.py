@@ -1304,8 +1304,12 @@ def __quadratic_forms_matrix_euclidean(h1, h2):
 
 def __prepare_histogram(h1, h2):
     """Convert the histograms to numpy.ndarrays if required."""
-    h1 = h1 if numpy.ndarray == type(h1) else numpy.asarray(h1)
-    h2 = h2 if numpy.ndarray == type(h2) else numpy.asarray(h2)
+    h1, h2 = numpy.asarray(h1), numpy.asarray(h2)
+    # Promote counts before subtraction, squaring or multiplication.
+    if h1.dtype.kind in "biu":
+        h1 = h1.astype(numpy.float64)
+    if h2.dtype.kind in "biu":
+        h2 = h2.astype(numpy.float64)
     if h1.shape != h2.shape or h1.size != h2.size:
         raise ValueError("h1 and h2 must be of same shape and size")
     return h1, h2
