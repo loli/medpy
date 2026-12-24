@@ -157,7 +157,7 @@ def pad(input, size=None, footprint=None, output=None, mode="reflect", cval=0.0)
         ]
         dim_mult_slices.extend(
             [
-                (d, r, slice(-1 * r, None), slice(-2 * r, -2 * r + 1))
+                (d, r, slice(-1 * r, None), slice(-1 * r - 1, -1 * r))
                 for d, (_, r) in zip(list(range(output.ndim)), padding_offset)
                 if not 0 == r
             ]
