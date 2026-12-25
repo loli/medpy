@@ -582,14 +582,11 @@ def kullback_leibler(h1, h2):  # 83 us @array, 109 us @list \w 100 bins
         Kullback-Leibler divergence.
 
     """
-    old_err_state = numpy.seterr(divide="raise")
+    h1, h2 = __prepare_histogram(h1, h2)
     try:
-        h1, h2 = __prepare_histogram(h1, h2)
-        result = (__kullback_leibler(h1, h2) + __kullback_leibler(h2, h1)) / 2.0
-        numpy.seterr(**old_err_state)
-        return result
+        with numpy.errstate(divide="raise"):
+            return (__kullback_leibler(h1, h2) + __kullback_leibler(h2, h1)) / 2.0
     except FloatingPointError:
-        numpy.seterr(**old_err_state)
         raise ValueError(
             "h1 can only contain zero values where h2 also contains zero values and vice-versa"
         )
