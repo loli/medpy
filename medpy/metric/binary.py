@@ -73,6 +73,9 @@ def dc(result, reference):
     result = numpy.atleast_1d(result.astype(numpy.bool_))
     reference = numpy.atleast_1d(reference.astype(numpy.bool_))
 
+    if result.shape != reference.shape:
+        raise ValueError("Result and reference must have the same shape.")
+
     intersection = numpy.count_nonzero(result & reference)
 
     size_i1 = numpy.count_nonzero(result)
@@ -113,6 +116,9 @@ def jc(result, reference):
     """
     result = numpy.atleast_1d(result.astype(numpy.bool_))
     reference = numpy.atleast_1d(reference.astype(numpy.bool_))
+
+    if result.shape != reference.shape:
+        raise ValueError("Result and reference must have the same shape.")
 
     intersection = numpy.count_nonzero(result & reference)
     union = numpy.count_nonzero(result | reference)
