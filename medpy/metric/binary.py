@@ -753,9 +753,6 @@ def volume_correlation(results, references):
         The two-side p value.
 
     """
-    results = numpy.atleast_2d(numpy.array(results).astype(numpy.bool_))
-    references = numpy.atleast_2d(numpy.array(references).astype(numpy.bool_))
-
     results_volumes = [numpy.count_nonzero(r) for r in results]
     references_volumes = [numpy.count_nonzero(r) for r in references]
 
@@ -788,9 +785,6 @@ def volume_change_correlation(results, references):
         The two-side p value.
 
     """
-    results = numpy.atleast_2d(numpy.array(results).astype(numpy.bool_))
-    references = numpy.atleast_2d(numpy.array(references).astype(numpy.bool_))
-
     results_volumes = numpy.asarray([numpy.count_nonzero(r) for r in results])
     references_volumes = numpy.asarray([numpy.count_nonzero(r) for r in references])
 
