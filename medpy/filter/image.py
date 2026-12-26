@@ -447,15 +447,18 @@ def otsu(img, bins=64):
         raise AttributeError("At least a number two bins have to be provided.")
 
     # determine initial threshold and threshold step-length
-    steplength = (img.max() - img.min()) / float(bins)
-    initial_threshold = img.min() + steplength
+    minimum, maximum = float(img.min()), float(img.max())
+    if minimum == maximum:
+        return minimum
+    steplength = (maximum - minimum) / bins
+    initial_threshold = minimum + steplength
 
     # initialize best value variables
     best_bcv = 0
     best_threshold = initial_threshold
 
     # iterate over the thresholds and find highest between class variance
-    for threshold in numpy.arange(initial_threshold, img.max(), steplength):
+    for threshold in numpy.arange(initial_threshold, maximum, steplength):
         mask_fg = img >= threshold
         mask_bg = img < threshold
 
