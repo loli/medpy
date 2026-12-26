@@ -282,6 +282,7 @@ def ssd(
             footprint=footprint,
             mode=mode,
             cval=cval,
+            origin=origin,
             output=output,
         )
     else:
