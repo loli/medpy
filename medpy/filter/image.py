@@ -260,6 +260,10 @@ def ssd(
         The patchwise sum of squared differences between minuend and subtrahend.
     """
     convolution_filter = average_filter if normalized else sum_filter
+    # Promote before subtraction so unsigned differences retain their sign
+    # and squaring cannot wrap in the image dtype.
+    if numpy.issubdtype(numpy.result_type(minuend, subtrahend), numpy.integer):
+        minuend = numpy.asarray(minuend, dtype=float)
     output = float if normalized else minuend.dtype
 
     if signed:
