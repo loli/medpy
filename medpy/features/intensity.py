@@ -830,9 +830,10 @@ def _extract_shifted_mean_gauss(
     shifted = numpy.zeros_like(smoothed)
     in_slicer = []
     out_slicer = []
-    for o in offset:
-        in_slicer.append(slice(o, None))
-        out_slicer.append(slice(None, -1 * o))
+    for o, size in zip(offset, smoothed.shape):
+        # both slices cover the voxels whose region center lies inside the image
+        in_slicer.append(slice(max(o, 0), max(size + min(o, 0), 0)))
+        out_slicer.append(slice(max(-o, 0), max(size - max(o, 0), 0)))
     shifted[tuple(out_slicer)] = smoothed[tuple(in_slicer)]
 
     return _extract_intensities(shifted, mask)
