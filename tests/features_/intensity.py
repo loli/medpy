@@ -23,6 +23,7 @@ from medpy.features.intensity import (
     intensities,
     local_histogram,
     local_mean_gauss,
+    shifted_mean_gauss,
 )
 from medpy.features.utilities import append, join
 
@@ -225,6 +226,32 @@ class TestIntensityFeatures(unittest.TestCase):
         ]
         r = local_mean_gauss(i, 1)
         numpy.testing.assert_allclose(r, e, err_msg="local mean gauss: 4D failed")
+
+    def test_shifted_mean_gauss(self):
+        """Test the feature: shifted_mean_gauss."""
+        i = numpy.arange(1.0, 13.0).reshape(3, 4)
+
+        # each voxel takes the value found at offset, zero where outside the image
+        # (sigma=0 disables the smoothing)
+        cases = [
+            (None, i),
+            ((0, 0), i),
+            ((1, 2), [[7, 8, 0, 0], [11, 12, 0, 0], [0, 0, 0, 0]]),
+            ((1, 0), [[5, 6, 7, 8], [9, 10, 11, 12], [0, 0, 0, 0]]),
+            ((-1, -1), [[0, 0, 0, 0], [0, 1, 2, 3], [0, 5, 6, 7]]),
+            ((1, -1), [[0, 5, 6, 7], [0, 9, 10, 11], [0, 0, 0, 0]]),
+            ((3, 0), numpy.zeros((3, 4))),
+            ((0, -5), numpy.zeros((3, 4))),
+        ]
+        for offset, e in cases:
+            with self.subTest(offset=offset):
+                r = shifted_mean_gauss(i, offset=offset, sigma=0)
+                numpy.testing.assert_allclose(r, numpy.ravel(e))
+
+        # without an offset, equal to local_mean_gauss
+        numpy.testing.assert_allclose(
+            shifted_mean_gauss(i, sigma=1), local_mean_gauss(i, sigma=1)
+        )
 
     def test_indices(self):
         """Test the feature: indices."""
